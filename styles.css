@@ -7,6 +7,10 @@
   font-family: "Roboto", sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   max-width: 100vw;
   overflow-x: hidden;
@@ -19,10 +23,20 @@ nav {
 
 img {
   width: 100%;
+  height: 100%;
+  max-width: 50vh;
 }
 
 p {
   line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 .nav__container {
@@ -73,6 +87,58 @@ li {
 .nav__link--primary:hover {
   text-decoration: none;
 }
+
+.btn__menu {
+  background-color: transparent;
+  font-size: 40px;
+  text-align: center;
+  border: none;
+  color: #7342d6;
+}
+
+.menu__backdrop {
+  position: absolute;
+  background-color: #242424; 
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  display: none;
+}
+
+.menu--open .menu__backdrop {
+  display: flex;
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu__list {
+  padding: 32px 0;
+}
+.menu__link {
+  font-size: 40px;
+  color: white;
+}
+
+.btn__menu--close {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  padding: 8px;
+  color: white;
+}
+
+/* landing */
+
+
 
 #landing {
   background-color: rgba(115, 66, 214, 0.1);
@@ -156,6 +222,16 @@ button:active {
   
 }
 
+.row__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.no-cursor {
+  cursor: not-allowed; 
+}
+
 /* 
 Highlights 
 */
@@ -190,6 +266,7 @@ Highlights
 
 .highlight__wrapper {
   display: flex;
+  flex-wrap: wrap;
 
 }
 
@@ -223,7 +300,6 @@ Highlights
 .highlight__subtitle {
   font-size: 20px;
   margin-bottom: 16px;
-
 }
 
 /* 
@@ -235,15 +311,20 @@ Features
   background-color: rgba(115, 66, 214, 0.1);
  }
 
+ #latest {
+    padding-top: 8vw;
+    background-color: white;
+ }
+
+
  .books {
   display: flex;
   flex-wrap: wrap;
-
  }
 
 .book {
   width: 25%;
-  padding: 16px;
+  padding: 24px;
 }
 
 .book__img {
@@ -285,3 +366,40 @@ Features
   padding-right: 6px;
   color: #bfbfbf;
 }
+
+/* explore */
+
+#explore { 
+  background-color: rgba(115, 66, 214, 0.1);
+  padding: 24px 16px;
+}
+
+/* footer */
+
+footer {
+    background-color: #242424;
+} 
+
+.footer__logo {
+  display: flex;
+}
+
+.footer__logo--img {
+  width: 160px;
+  filter: grayscale(1) invert(1);
+  margin-bottom: 8px;
+}
+
+.footer__link, .footer__copyright {
+  color: white;
+}
+
+.footer__list {
+  margin-bottom: 20px;
+}
+
+.footer__link {
+  padding: 0 8px;
+}
+
+@media (max-width: 550px);
