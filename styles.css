@@ -9,6 +9,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-y: scroll;
+  /* this prevents the nudge that happens when opening the menu */
 }
 
 body {
@@ -85,7 +87,7 @@ li {
 }
 
 .nav__link:not(.nav__link--primary)::after {
-  content "";
+  content: "";
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -101,9 +103,9 @@ li {
 
 }
 
-/* .nav__link:not(.nav__link--primary):hover {
+.nav__link:not(.nav__link--primary):hover {
   text-decoration: none;
-} */
+}
 
 .nav__link--primary:hover {
   text-decoration: none;
@@ -115,24 +117,31 @@ li {
   text-align: center;
   border: none;
   color: #7342d6;
+  display: none;
 }
 
 .menu__backdrop {
   position: absolute;
   background-color: #242424; 
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 100;
   display: flex;
   justify-content: center;
   align-items: center;
-  display: none;
+  transition: all 300ms ease;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .menu--open .menu__backdrop {
   display: flex;
+  visibility: visible;
+  opacity: 1;
+}
+
+.menu--open {
+  max-height: 100vh;
+  overflow-y: hidden;
 }
 
 .menu__links {
@@ -144,7 +153,9 @@ li {
 .menu__list {
   padding: 32px 0;
 }
+
 .menu__link {
+  position: relative;
   font-size: 40px;
   color: white;
 }
@@ -155,6 +166,29 @@ li {
   top: 10px;
   padding: 8px;
   color: white;
+} 
+
+/* menu transform */
+
+.menu__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: translateX(-50%);
+  transition: width 300ms ease;
+}
+
+.menu__link:hover {
+  text-decoration: none;
+}
+
+.menu__link:hover::after {
+  width: 100%;
+
 }
 
 /* landing */
@@ -355,7 +389,7 @@ Features
 .book__img {
   max-height: 380px;
   transition: all 300ms ease;
-  cursor: no-drop;
+  cursor: not-allowed;
 }
 
 .book__img--wrapper {
@@ -373,7 +407,7 @@ Features
 .book__title {
   font-size: 20px;
   margin-bottom: 8px;
-
+  text-underline-offset: 4px;
 }
 
 .book__title:hover {
@@ -406,14 +440,21 @@ footer {
 } 
 
 .footer__logo {
-  display: flex;
-}
-
-.footer__logo--img {
   width: 160px;
   filter: grayscale(1) invert(1);
   margin-bottom: 8px;
+  transition: filter 300ms ease;
 }
+
+.footer__logo:hover {
+  filter: grayscale(1) invert(1) brightness(0.8);
+}
+
+.footer__logo--img {
+  display: flex;
+}
+
+
 
 .footer__link, .footer__copyright {
   color: white;
@@ -424,7 +465,83 @@ footer {
 }
 
 .footer__link {
+  position: relative;
   padding: 0 8px;
 }
 
-@media (max-width: 550px);
+.footer__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transform: translateX(-50%);
+  transition: width 300ms ease;
+}
+
+.footer__link:hover {
+  text-decoration: none;
+}
+
+.footer__link:hover::after {
+  width: 76%;
+
+}
+
+/* 
+MEDIA QUERIES
+*/
+
+/* 
+tablets (responsiveness)
+
+*/
+
+@media(max-width: 768px) {
+  h1 {
+    font-size: 40px;
+  }
+  h2 { 
+    font-size: 26px;
+  }
+  button { 
+    font-size: 18px;
+  }
+  .header__description {
+    padding: 0 24px;
+  }
+  .book {
+    width: 50%;
+  }
+}
+
+
+/* 
+Phones (responsiveness)
+
+*/
+
+@media (max-width: 550px) {
+  .nav__links {
+    display: none;
+  }
+  .btn__menu {
+    display: block;
+  }
+
+.highlight {
+ width: 100%; 
+}
+
+.highlight:not(:last-child) {
+  margin-bottom: 24px;
+}
+
+.header__img--wrapper {
+  align-items: center;
+  max-width: 50vh;
+}
+
+}
