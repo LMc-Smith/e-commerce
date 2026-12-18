@@ -267,6 +267,7 @@ button:active {
 
 .header__img--wrapper img {
   width: 100%;
+  align-items: center;
 }
 
 .container {
